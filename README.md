@@ -1,10 +1,12 @@
 # Monte Carlo Pi Estimation
 
+![Convergence](convergence.png)
+
 ## Objective
 
 This project uses a Monte Carlo simulation to estimate the value of π and investigate the statistical convergence behavior of Monte Carlo methods.
 
-While estimating π is a classic example, the primary goal of this project is to explore concepts that are fundamental to scientific computing and particle transport simulations, including random sampling, uncertainty, convergence, and statistical error analysis.
+Beyond estimating π, the project explores concepts fundamental to scientific computing and particle transport simulations, including random sampling, uncertainty quantification, convergence analysis, and statistical error evaluation.
 
 ---
 
@@ -14,19 +16,7 @@ Consider a quarter circle of radius 1 inscribed inside a unit square.
 
 The area ratio between the quarter circle and the square is:
 
-
-
-\[\frac{\pi r^2 / 4}{r^2}
-=\frac{\pi}{4}
-\]
-
-For \(r = 1\):
-
-
-\[
-\frac{\text{Area of Quarter Circle}}{\text{Area of Square}}
-=\frac{\pi}{4}
-\]
+**π / 4**
 
 By randomly generating points inside the square and counting how many fall within the quarter circle, π can be estimated statistically.
 
@@ -34,29 +24,22 @@ By randomly generating points inside the square and counting how many fall withi
 
 ## Methodology
 
-Random points \((x,y)\) are generated inside a unit square:
+Random points `(x, y)` are generated inside a unit square:
 
-\[
-0 \le x \le 1
-\]
-
-\[
-0 \le y \le 1
-\]
+- `0 ≤ x ≤ 1`
+- `0 ≤ y ≤ 1`
 
 A point is considered inside the quarter circle when:
 
-\[
-x^2 + y^2 \le 1
-\]
+```text
+x² + y² ≤ 1
+```
 
-The value of π is then estimated using:
+The value of π is estimated as:
 
-\[
-\pi \approx 4 \times
-\frac{\text{Points Inside Circle}}
-{\text{Total Points}}
-\]
+```text
+π ≈ 4 × (Points Inside Circle / Total Points)
+```
 
 ---
 
@@ -68,7 +51,6 @@ The value of π is then estimated using:
 - SciPy
 
 ---
-
 
 ## Simulation Workflow
 
@@ -89,7 +71,7 @@ The fraction of points inside the circle is used to estimate π.
 
 ### 4. Convergence Analysis
 
-The simulation is repeated using different sample sizes:
+The simulation is repeated using the following sample sizes:
 
 ```text
 100
@@ -104,12 +86,11 @@ The simulation is repeated using different sample sizes:
 100000
 ```
 
-The estimation error is evaluated as:
+The estimation error is defined as:
 
-\[
-Error =
-|\pi_{estimated} - \pi|
-\]
+```text
+Error = |π_estimated − π|
+```
 
 ### 5. Statistical Analysis
 
@@ -117,44 +98,46 @@ For each sample size:
 
 - 100 independent Monte Carlo simulations are performed.
 - The mean absolute error is calculated.
-- The convergence behavior is analyzed.
+- Convergence behavior is analyzed.
+
+---
 
 ## Statistical Distribution of Estimates
 
-To evaluate the variability of the Monte Carlo method, 100 independent simulations were performed.
+To evaluate statistical variability, 100 independent simulations were performed.
 
-The resulting estimates form a statistical distribution centered around the true value of π.
+The resulting estimates form a distribution centered around the true value of π.
 
 ![Histogram](histogram.png)
 
 ---
 
-## Results
+## Random Point Distribution
 
-### Random Point Distribution
+Points inside and outside the quarter circle are visualized below.
 
-![Random Points](figures/random_points.png)
+![Random Points](random_points.png)
 
-Points inside and outside the quarter circle are visualized to illustrate the geometric basis of the Monte Carlo method.
+This figure illustrates the geometric basis of the Monte Carlo method.
 
 ---
 
-### Monte Carlo Convergence
+## Monte Carlo Convergence
 
-![Convergence](figures/convergence.png)
+The mean absolute error decreases as the number of samples increases.
 
-As the number of samples increases, the estimation error decreases.
+![Convergence](convergence.png)
 
 The convergence behavior follows a power-law relationship:
 
-\[
-Error = aN^{-b}
-\]
+```text
+Error = a · N^(-b)
+```
 
 where:
 
-- \(N\) = number of samples
-- \(a\) and \(b\) are fitted parameters
+- `N` = number of samples
+- `a` and `b` = fitted parameters
 
 ---
 
@@ -162,32 +145,29 @@ where:
 
 A log-log regression was performed on the simulation results.
 
-The fitted model was:
+### Fitted Model
 
-\[
-Error = 1.3103 \cdot N^{-0.5015}
-\]
+```text
+Error = 1.3103 · N^(-0.5015)
+```
 
-Goodness of fit:
+### Goodness of Fit
 
-\[
-R^2 = 0.9901
-\]
+```text
+R² = 0.9901
+```
 
 The fitted exponent differs from the theoretical Monte Carlo convergence rate by only:
 
-
-
-\[|0.5015 - 0.5000|
-=0.0015
-\]
+```text
+|0.5015 − 0.5000| = 0.0015
+```
 
 This result demonstrates excellent agreement with the theoretical convergence law:
 
-\[
-Error \propto N^{-1/2}
-\]
-
+```text
+Error ∝ N^(-1/2)
+```
 
 ---
 
@@ -195,11 +175,11 @@ Error \propto N^{-1/2}
 
 The simulation confirms one of the fundamental properties of Monte Carlo methods:
 
-\[
-Error \sim \frac{1}{\sqrt{N}}
-\]
+```text
+Error ∝ 1/√N
+```
 
-This means that reducing the statistical error becomes increasingly expensive:
+This means that reducing statistical error becomes increasingly expensive:
 
 | Desired Error Reduction | Additional Samples Required |
 |-------------------------|----------------------------|
@@ -223,7 +203,7 @@ Monte Carlo methods are extensively used in:
 - Uncertainty quantification
 - Statistical modeling
 
-This project provides a simple demonstration of the statistical principles underlying those advanced applications.
+This project provides a simple demonstration of the statistical principles underlying these advanced applications.
 
 ---
 
@@ -248,8 +228,9 @@ This project provides a simple demonstration of the statistical principles under
 - Performed 100 independent simulations for each sample size.
 - Quantified statistical uncertainty.
 - Verified Monte Carlo convergence behavior.
-- Obtained an experimental convergence exponent of 0.5015.
-- Confirmed excellent agreement with the theoretical \(N^{-1/2}\) convergence law.
+- Obtained an experimental convergence exponent of **0.5015**.
+- Confirmed excellent agreement with the theoretical **N^(-1/2)** convergence law.
+- Achieved **R² = 0.9901** in the convergence fit.
 
 ---
 
@@ -257,8 +238,8 @@ This project provides a simple demonstration of the statistical principles under
 
 Potential extensions include:
 
-- Importance sampling techniques
-- Variance reduction methods
+- Importance sampling
+- Variance reduction techniques
 - Higher-dimensional Monte Carlo integration
 - Confidence interval estimation
 - Parallel Monte Carlo simulations
